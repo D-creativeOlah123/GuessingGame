@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .guess-game{
+            width: 100%;
+            width: 50%;
+            height: 500px;
+            /* background-color:powderblue; */
+            background-color: #ebf3fb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            gap: 20px;
+            padding: 20px;
+            
+        }
+        input{
+            width: 80%;
+            height: 50px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+    <section class="guess-game">
+     <h1> Guess any number from 0-9</h1>
+    <input type="text" id="guessInput">
+    <button onclick="guessMe()">GUESS</button>
+    <h1 id="showGuess"></h1>
+    <p id="computer"></p>
+   </section>
+</body>
+</html>
+<script>
+    // function guessMe() {
+    //     let guessInput = document.getElementById ('guessInput')
+    //     let showGuess = document.getElementById ('showGuess')
+    //     showGuess.innerHTML = guessInput.value.trim();
+    //     let guess = Number(guessInput.value.trim());
+    //     let emptyString = guessInput.value.trim()
+    //     let computer = document.getElementById('computer')
+        
+    //     let computerGuess =  (Math.floor(Math.random()* 10))
+       
+       
+    //     computer.innerHTML = 'The computer guess is'+ computerGuess
+        
+
+    //      if (emptyString === '') {
+    //         showGuess.innerHTML = 'Invalid Enter a valid number'
+    //         showGuess.style.color = 'red'
+            
+    //      } else {
+    //         if (guess === computerGuess) {
+    //         showGuess.innerHTML = 'You guessed right'
+    //         showGuess.style.color = 'green'
+            
+    //     } else {
+    //         showGuess.innerHTML = 'you guessed wrong'
+    //         showGuess.style.color = 'red'
+    //     }
+        
+
+    //      }
+         
+
+        
+        
+
+        
+    //     console.log(computerGuess);
+    // }
+
+    function guessMe() {
+        let guessInput = document.getElementById('guessInput')
+        let showGuess = document.getElementById('showGuess')
+        if (guessInput.value.trim() === '') {
+            showGuess.innerHTML = 'Invalid Enter a valid number'
+            showGuess.style.color = 'red'
+        } else {
+        let computerGuess =  (Math.floor(Math.random()* 10))
+        if (Number(guessInput.value.trim()) === computerGuess) {
+            showGuess.innerHTML = 'You guessed right'
+            showGuess.style.color = 'green'
+            
+        } else {
+            showGuess.innerHTML = 'you guessed wrong'
+            showGuess.style.color = 'red'
+        }
+        computer.innerHTML = 'The computer guess is'+ computerGuess
+        }
+    }
+    
+
+</script>
